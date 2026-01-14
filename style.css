@@ -1,0 +1,604 @@
+:root{
+  --bg:#0E2842;
+  --card:#ffffff;
+  --accent:#1f2937; /* dark neutral */
+  --muted:#6b7280;
+  --danger:#b91c1c;
+  --shadow: 0 6px 18px rgba(21,28,38,0.06);
+  --touch:48px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body,#app{height:100%}
+body{
+  margin:0;
+  /* background image applied but keep a dark overlay color for contrast */
+  background-image:
+    linear-gradient(rgba(14,40,66,0.62), rgba(14,40,66,0.62)),
+    url("/ChatGPT Image 14 ene 2026, 10_33_24.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display:flex;
+  align-items:stretch;
+  justify-content:stretch;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  height:100vh;
+}
+
+/* Center primary screens content for both desktop and mobile (preview mode included) */
+.screen{
+  display:none;
+  width:100%;
+  padding:16px;
+  align-items:center;
+  justify-content:center;
+}
+.screen.active{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.title{
+  margin:8px 0 14px;
+  text-align:center;
+  font-size:20px;
+  font-weight:600;
+  color:var(--card); /* white title on home header */
+}
+
+/* Home screen full-bleed panel style using requested color */
+#screen-home.active{
+  background: transparent;
+  border-radius:18px;
+  padding:20px;
+  box-shadow: 0 8px 30px rgba(14,40,66,0.12);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:stretch;
+  min-height:0;
+  /* ensure the home panel is centered with 1cm margins from the viewport */
+  margin: 1cm;
+  align-self: center;
+  max-width: calc(100% - 2cm);
+}
+
+/* subtle subtitle area (optional small label) */
+#screen-home .subtitle{
+  color: rgba(255,255,255,0.8);
+  font-size:12px;
+  margin-top:4px;
+  text-align:left;
+  font-weight:600;
+}
+
+/* modules area transformed into a card grid like the example and centered */
+.modules{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  /* pulled up slightly so buttons sit higher in the panel */
+  margin:-8px 0 0;
+  justify-items:center; /* center module buttons within grid cells */
+  width:100%;
+  max-width:520px;
+}
+
+/* module buttons as rounded orange-like cards with dark micro-bevel */
+.module-btn{
+  position:relative;
+  padding:14px;
+  border-radius:14px;
+  border:0;
+  color:#fff;
+  min-height:84px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:14px;
+  touch-action:manipulation;
+  text-align:center;
+  width:100%;
+  max-width:240px;
+  /* base color: #B44D14 at 80% opacity (keeps subtle depth using a soft gradient) */
+  background: linear-gradient(180deg, rgba(180,77,20,0.8) 0%, rgba(180,77,20,0.78) 60%, rgba(180,77,20,0.76) 100%);
+  /* stronger embossed relief: top highlight + deeper lower shadow to create raised look */
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.12),
+    inset -2px -2px 6px rgba(0,0,0,0.18),
+    0 10px 22px rgba(0,0,0,0.28),
+    0 2px 0 rgba(255,255,255,0.06);
+  transition: transform .08s ease, box-shadow .12s ease;
+  overflow:visible;
+}
+/* active press slightly flattens the relief */
+.module-btn:active{
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    inset -1px -1px 4px rgba(0,0,0,0.22),
+    0 6px 14px rgba(0,0,0,0.22);
+}
+
+/* icon at bottom-left using data-icon attribute */
+.module-btn::before{
+  content: attr(data-icon);
+  position:absolute;
+  left:12px;
+  bottom:10px;
+  font-size:20px;
+  line-height:1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+  pointer-events:none;
+}
+
+/* Picking button: use warehouse cover image as button artwork and keep clear label */
+.module-btn.picking-btn{
+  background-color: transparent;
+  background-image:
+    linear-gradient(180deg, rgba(180,77,20,0.28), rgba(0,0,0,0.14)),
+    url("/Captura de pantalla 2026-01-14 110358.png");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-start;
+  padding:12px;
+  min-height:96px;
+  border-radius:14px;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.08),
+    0 8px 24px rgba(0,0,0,0.28);
+  overflow:hidden;
+}
+
+/* Recepción button: use reception cover image only (no inner text or icon) */
+.module-btn.recepcion-btn{
+  background-color: transparent;
+  background-image:
+    linear-gradient(180deg, rgba(33,92,152,0.06), rgba(0,0,0,0.06)),
+    url("/Captura de pantalla 2026-01-14 110910.png");
+  background-size: cover;
+  background-position: center;
+  color: transparent; /* ensure any leftover text isn't visible */
+  display:block;
+  align-items:stretch;
+  justify-content:stretch;
+  padding:0;
+  min-height:96px;
+  border-radius:14px;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.06),
+    0 8px 24px rgba(0,0,0,0.18);
+  overflow:hidden;
+}
+
+/* Almacenamiento button: use warehouse + forklift cover image only (no inner text or icon) */
+.module-btn.almacenamiento-btn{
+  background-color: transparent;
+  background-image:
+    linear-gradient(180deg, rgba(14,40,66,0.12), rgba(0,0,0,0.06)),
+    url("/Captura de pantalla 2026-01-14 111143.png");
+  background-size: cover;
+  background-position: center;
+  color: transparent;
+  display:block;
+  align-items:stretch;
+  justify-content:stretch;
+  padding:0;
+  min-height:96px;
+  border-radius:14px;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.06),
+    0 8px 24px rgba(0,0,0,0.18);
+  overflow:hidden;
+}
+
+
+/* dotted white decorative pattern bottom-right using repeated radial gradient */
+.module-btn::after{
+  content: "";
+  position:absolute;
+  right:8px;
+  bottom:8px;
+  width:36px;
+  height:18px;
+  background-image:
+    radial-gradient(circle at 6% 20%, rgba(255,255,255,0.95) 2px, transparent 3px),
+    radial-gradient(circle at 34% 70%, rgba(255,255,255,0.85) 2px, transparent 3px),
+    radial-gradient(circle at 66% 30%, rgba(255,255,255,0.8) 2px, transparent 3px),
+    radial-gradient(circle at 90% 75%, rgba(255,255,255,0.7) 2px, transparent 3px);
+  background-repeat: no-repeat;
+  opacity:0.95;
+  pointer-events:none;
+  border-radius:4px;
+}
+
+/* ensure pseudo-elements don't overlap text on small buttons */
+@media (max-width:420px){
+  .module-btn{ padding-bottom:22px; }
+  .module-btn::before{ left:10px; bottom:8px; font-size:18px; }
+  .module-btn::after{ right:6px; bottom:6px; width:30px; height:14px; }
+}
+
+/* smaller card used for the picking list container keeps white background */
+.card{
+  background: linear-gradient(180deg, #ffffff, #f8fbff);
+  padding:12px;
+  border-radius:10px;
+  box-shadow:var(--shadow);
+  margin-top:12px;
+  position:relative;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.6);
+  width:100%;
+  max-width:720px;
+}
+/* glossy sheen: subtle top highlight */
+.card::before{
+  content:"";
+  position:absolute;
+  left:-40%;
+  top:-60%;
+  width:80%;
+  height:220%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.06) 40%, rgba(255,255,255,0.02) 60%, rgba(255,255,255,0.06) 100%);
+  transform:rotate(-18deg);
+  pointer-events:none;
+  transition: opacity .4s ease;
+}
+/* moving sheen for a lively glossy look */
+.card::after{
+  content:"";
+  position:absolute;
+  left:-120%;
+  top:0;
+  width:30%;
+  height:100%;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-18deg);
+  filter:blur(8px);
+  pointer-events:none;
+  animation: sheen 3.6s linear infinite;
+  opacity:0.9;
+}
+.card.hidden{display:none}
+.card-title{font-weight:700;margin:0 0 8px;color:var(--accent)}
+.picker-buttons{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  justify-items:stretch;
+  width:100%;
+}
+.picker-buttons{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.picker-buttons button{
+  padding:14px;
+  border-radius:12px;
+  border:0;
+  font-weight:800;
+  touch-action:manipulation;
+  color:#ffffff;
+  background: #215C98;
+  /* subtle inner highlight and soft shadow to keep a tactile feel */
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,0.06),
+    0 6px 18px rgba(13,20,26,0.08);
+  transition: transform .06s, box-shadow .08s;
+  text-align:left;
+}
+.picker-buttons button:active{
+  transform: translateY(1px);
+  box-shadow:
+    inset 1px 1px 4px rgba(255,255,255,0.85),
+    inset -1px -1px 6px rgba(0,0,0,0.12),
+    0 4px 12px rgba(11,22,32,0.07);
+}
+.back-btn{
+  margin-top:10px;
+  padding:10px;
+  border-radius:8px;
+  border:0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+  color:var(--muted);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    inset -1px -1px 3px rgba(0,0,0,0.06);
+  transition: transform .06s, box-shadow .08s;
+}
+.back-btn:active{ transform: translateY(1px); }
+
+.header{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  max-width:720px;
+}
+.nav-back{
+  width:40px;height:40px;border-radius:8px;border:0;
+  background: #0E2842;
+  color: #ffffff;
+  box-shadow:
+    0 6px 18px rgba(14,40,66,0.12);
+  transition: transform .06s;
+}
+.nav-back:active{ transform: translateY(1px); }
+.header-title{flex:1;text-align:center;font-weight:700;color:var(--accent)}
+
+.content{
+  margin-top:12px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:center; /* center content blocks */
+  flex:1;
+  width:100%;
+  max-width:720px;
+}
+
+.selected-info{font-size:15px;color:var(--accent);padding:10px;background:var(--card);border-radius:10px;box-shadow:var(--shadow);width:100%}
+
+.action-row{
+  display:flex;
+  gap:10px;
+  width:100%;
+  justify-content:center; /* center action buttons */
+  flex-wrap:wrap;
+}
+.primary-btn{
+  flex:0 1 auto;
+  padding:12px;
+  border-radius:10px;
+  border:0;
+  color:white;
+  font-weight:700;
+  min-height:var(--touch);
+  background: linear-gradient(180deg, #25343f 0%, var(--accent) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.03),
+    inset -2px -2px 4px rgba(0,0,0,0.28),
+    0 6px 16px rgba(13,20,26,0.24);
+  transition: transform .06s, box-shadow .08s;
+}
+.primary-btn:active{
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.02),
+    inset -1px -1px 3px rgba(0,0,0,0.34),
+    0 4px 10px rgba(13,20,26,0.28);
+}
+
+/* Save button placed near exports, dark brand color */
+.save-btn{
+  padding:10px 14px;
+  border-radius:10px;
+  border:0;
+  color:#ffffff;
+  font-weight:700;
+  min-height:var(--touch);
+  background: #0E2842;
+  box-shadow:
+    0 6px 18px rgba(14,40,66,0.12);
+  transition: transform .06s, box-shadow .08s;
+}
+.save-btn:active{
+  transform: translateY(1px);
+  box-shadow: 0 4px 12px rgba(14,40,66,0.14);
+}
+
+.secondary-btn{
+  padding:12px;
+  border-radius:10px;
+  border:0;
+  color:var(--accent);
+  font-weight:700;
+  min-height:var(--touch);
+  background: linear-gradient(180deg, #ffffff, #f1f5f9);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    inset -2px -2px 4px rgba(0,0,0,0.06),
+    0 4px 10px rgba(11,22,32,0.04);
+  transition: transform .06s, box-shadow .08s;
+}
+.secondary-btn:active{
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.8),
+    inset -1px -1px 3px rgba(0,0,0,0.1),
+    0 3px 8px rgba(11,22,32,0.06);
+}
+
+/* Finalizado (done) button style: neutral small pill that becomes green when active */
+.done-btn{
+  padding:8px 10px;
+  border-radius:8px;
+  border:0;
+  font-weight:700;
+  font-size:13px;
+  background: linear-gradient(180deg,#f3f6f9,#ffffff);
+  color:var(--accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    inset -1px -1px 3px rgba(0,0,0,0.06),
+    0 4px 10px rgba(11,22,32,0.04);
+  transition: all .12s ease;
+}
+.done-btn.done{
+  background: linear-gradient(180deg,#16a34a,#059669);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 6px 16px rgba(5,102,105,0.18);
+}
+
+/* Delete small red minus button to replace text "Eliminar" */
+.delete-btn{
+  padding:6px 8px;
+  width:36px;
+  height:36px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  border:0;
+  font-weight:800;
+  font-size:16px;
+  line-height:1;
+  color:#fff;
+  background: linear-gradient(180deg,#ef4444,#b91c1c);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 6px 16px rgba(185,28,28,0.14);
+  transition: transform .08s, box-shadow .08s;
+}
+.delete-btn:active{
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.02),
+    0 4px 10px rgba(185,28,28,0.16);
+}
+
+.scan-content{align-items:center}
+.video-wrap{
+  width:100%;
+  height:40vh;
+  max-height:360px;
+  background:#000;
+  border-radius:10px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto; /* center video block */
+}
+video{width:100%;height:100%;object-fit:cover;display:block}
+#overlay{position:absolute;left:0;top:0;width:100%;height:100%}
+.scan-info{color:var(--muted);text-align:center;padding:6px}
+.result{margin-top:8px;padding:10px;background:#ecfdf5;border-radius:8px;color:#065f46}
+.result.hidden{display:none}
+
+.muted{color:var(--muted)}
+
+/* log table: explicit grid lines for columns and rows, clearer padding */
+.log-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+  background:var(--card);
+  max-width:100%;
+}
+/* apply borders to header and body cells to show columns and rows */
+.log-table thead th,
+.log-table tbody td{
+  border:1px solid #e6eef6;
+  padding:8px;
+  text-align:left;
+}
+.log-table thead th{
+  background:#fbfdff;
+  color:var(--muted);
+  font-weight:700;
+}
+/* slightly subtler row separator tone */
+.log-table tbody td{
+  border-color:#eef4fb;
+}
+
+/* wider card variation for the bitácora */
+.wide-card{
+  width: calc(100% + 32px);
+  margin-left: -16px;
+  padding:14px;
+  border-radius:10px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.55);
+}
+
+/* sheen animation keyframes and small helpers */
+@keyframes sheen{
+  0%{ left:-120%; opacity:0; }
+  10%{ opacity:0.6; }
+  50%{ left:120%; opacity:0.9; }
+  90%{ opacity:0.3; }
+  100%{ left:120%; opacity:0; }
+}
+
+/* Assign modal styles */
+.modal{
+  position:fixed;
+  left:0;top:0;right:0;bottom:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(6,10,15,0.45);
+  z-index:1200;
+  padding:20px;
+}
+.modal-panel{
+  width:100%;
+  max-width:520px;
+  border-radius:12px;
+  overflow:hidden;
+  background:transparent;
+  margin:0 auto; /* keep modal panel centered */
+}
+.modal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+#assign-buttons{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+}
+#assign-buttons button{
+  text-align:left;
+  padding:12px;
+  border-radius:10px;
+  border:0;
+  color:#fff;
+  background:#215C98;
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,0.06),
+    0 6px 18px rgba(13,20,26,0.08);
+  font-weight:800;
+}
+#assign-cancel{
+  width:40px;height:40px;border-radius:8px;border:0;
+  background: #0E2842;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(14,40,66,0.12);
+  font-size:20px;line-height:1;
+}
+
+/* keep existing preview styles */
+#ocr-preview{display:block}
+#detected-number{color:var(--accent)}
+
+ /* Responsive adjustments: ensure centered layout and single-column stacking on small screens */
+@media (max-width:720px){
+  .modules{ grid-template-columns:repeat(1,1fr); max-width:360px; }
+  .picker-buttons{ grid-template-columns:repeat(1,1fr); }
+  .header, .content, .card, .wide-card{ max-width:92vw; padding-left:6px; padding-right:6px; }
+  .wide-card{ margin-left: -8px; width: calc(100% + 16px); }
+  .action-row{ gap:8px; }
+  .module-btn{ max-width:100%; }
+  .video-wrap{ height:34vh; max-height:300px; }
+  #assign-buttons{ grid-template-columns:repeat(1,1fr); }
+}
